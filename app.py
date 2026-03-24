@@ -49,7 +49,7 @@ if st.button("Atualizar lista 💛"):
         texto = f"- {quantidade} de {produto} | {data} ({cliente})"
 
         if "pendente" in status:
-            texto = f"**{texto}**"
+            texto = f"*{texto}*"
 
         linhas.append({
             "MÃE RESPONSÁVEL": mae,
@@ -58,10 +58,18 @@ if st.button("Atualizar lista 💛"):
 
     df_exp = pd.DataFrame(linhas)
 
+    # 🔥 TEXTO FINAL (formato WhatsApp)
+    texto_final = ""
+
     for i, (mae, grupo) in enumerate(df_exp.groupby("MÃE RESPONSÁVEL", sort=False), start=1):
         nome_zap = mapa_maes.get(mae, mae)
 
-        st.markdown(f"### {i}. {mae} (@{nome_zap})")
+        texto_final += f"*{i}. {mae}* @{nome_zap}\n"
 
         for item in grupo["ITEM"]:
-            st.markdown(item)
+            texto_final += item + "\n"
+
+        texto_final += "\n"
+
+    # 👉 MOSTRA SEM FORMATAR (IMPORTANTE)
+    st.text(texto_final)
